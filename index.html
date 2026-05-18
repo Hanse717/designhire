@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DesignHire — UI/UX, графические, motion, 3D, web и бренд-дизайнеры для бизнеса и digital-проектов." />
+  <title>DesignHire — дизайнеры для бизнеса и digital проектов</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237c3aed'/%3E%3Cpath d='M18 45V17h12c9 0 16 5 16 14s-7 14-16 14H18Zm8-7h4c5 0 8-3 8-7s-3-7-8-7h-4v14Z' fill='white'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #f7f5ff;
+      --card: #ffffff;
+      --text: #141020;
+      --muted: #6b6478;
+      --line: #e9e4f7;
+      --violet: #7c3aed;
+      --violet-dark: #5b21b6;
+      --pink: #ec4899;
+      --blue: #2563eb;
+      --green: #059669;
+      --orange: #f97316;
+      --dark: #090711;
+      --radius: 22px;
+      --max: 1240px;
+      --shadow: 0 18px 50px rgba(35, 23, 70, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Manrope, Arial, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(100% - 28px, var(--max)); margin: 0 auto; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.82);
+      border-bottom: 1px solid rgba(233,228,247,.9);
+      backdrop-filter: blur(18px);
+    }
+    .header-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--violet);
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      color: white;
+      box-shadow: 0 14px 34px rgba(124,58,237,.27);
+    }
+    .nav { display: flex; gap: 24px; flex: 1; margin-left: 18px; color: #5f5870; font-size: 15px; }
+    .nav a:hover { color: var(--violet); }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      min-height: 46px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 850;
+      white-space: nowrap;
+      transition: .18s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--violet), var(--pink)); color: white; box-shadow: 0 16px 34px rgba(124,58,237,.24); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 20px 38px rgba(124,58,237,.30); }
+    .btn-outline { background: white; color: var(--violet); border: 1px solid rgba(124,58,237,.25); }
+    .btn-outline:hover { border-color: var(--violet); }
+    .btn-soft { background: #f1eaff; color: var(--violet); }
+    .btn-dark { background: var(--dark); color: white; }
+    .menu-btn { display:none; width:42px; height:42px; border:0; border-radius:14px; background:#f1eaff; color:var(--violet); font-size:24px; }
+    .mobile-menu { display:none; padding:0 14px 14px; background:white; border-top:1px solid var(--line); }
+    .mobile-menu.open { display:block; }
+    .mobile-menu a, .mobile-menu button { display:block; width:100%; padding:14px 10px; text-align:left; border:0; background:white; border-bottom:1px solid #f3eefc; color:var(--text); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      padding: 70px 0 46px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,58,237,.58), transparent 32%),
+        radial-gradient(circle at 86% 8%, rgba(236,72,153,.45), transparent 30%),
+        radial-gradient(circle at 60% 80%, rgba(37,99,235,.28), transparent 34%),
+        linear-gradient(135deg, #090711 0%, #18102b 54%, #2e1065 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 36px;
+      align-items: start;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.13);
+      color: rgba(255,255,255,.86);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .hero h1 {
+      margin: 20px 0 0;
+      max-width: 850px;
+      font-size: clamp(40px, 5.5vw, 72px);
+      line-height: .94;
+      letter-spacing: -.065em;
+      font-weight: 950;
+    }
+    .hero-text { max-width: 760px; color: rgba(255,255,255,.72); font-size: 19px; line-height: 1.65; margin: 22px 0 0; }
+    .hero-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+    .hero-tag { padding:9px 12px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.12); color:rgba(255,255,255,.85); font-size:14px; }
+    .search-panel { background: rgba(255,255,255,.97); border-radius:24px; padding:13px; margin-top:30px; box-shadow:0 26px 75px rgba(0,0,0,.28); }
+    .search-row { display:grid; grid-template-columns: 1.25fr .85fr .75fr 156px; gap:10px; }
+    .field, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 0 14px;
+      outline: none;
+      background: white;
+      color: var(--text);
+    }
+    .field, .select { height: 52px; }
+    .textarea { min-height: 96px; padding-top: 13px; resize: vertical; }
+    .field:focus, .select:focus, .textarea:focus { border-color: var(--violet); box-shadow:0 0 0 4px rgba(124,58,237,.12); }
+    .hero-card {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.1);
+      border-radius: 26px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+    }
+    .hero-card h3 { margin:0 0 8px; font-size:23px; }
+    .hero-card p { color: rgba(255,255,255,.72); line-height:1.55; margin:0 0 16px; }
+    .hero-metrics { display:grid; gap:10px; margin-top:16px; }
+    .metric { display:flex; justify-content:space-between; gap:12px; padding:12px; border-radius:16px; background:rgba(255,255,255,.1); color:rgba(255,255,255,.78); }
+    .metric b { color:white; }
+
+    .category-strip { background:white; border-bottom:1px solid var(--line); }
+    .category-inner { display:flex; gap:12px; overflow-x:auto; padding:16px 0; }
+    .category-chip { border:1px solid var(--line); background:white; color:#4b445d; padding:10px 14px; border-radius:999px; font-weight:850; white-space:nowrap; cursor:pointer; }
+    .category-chip.active { background:#f1eaff; color:var(--violet); border-color:rgba(124,58,237,.32); }
+
+    .layout { display:grid; grid-template-columns:288px 1fr; gap:22px; padding:28px 0 70px; }
+    .filters, .designer-card, .aside-card, .request-card { background:white; border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 6px 22px rgba(35,23,70,.045); }
+    .filters { padding:18px; height:fit-content; position:sticky; top:92px; }
+    .filter-title { font-size:19px; font-weight:950; margin-bottom:14px; }
+    .filter-group { border-top:1px solid #f2edf9; padding-top:16px; margin-top:16px; }
+    .filter-group h4 { margin:0 0 10px; font-size:14px; }
+    .check { display:flex; align-items:center; gap:9px; margin:11px 0; color:#4b445d; font-size:14px; }
+    .check input { width:18px; height:18px; accent-color:var(--violet); }
+
+    .content-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:16px; }
+    .content-head h2 { margin:0; font-size:31px; letter-spacing:-.035em; }
+    .result-count { color:var(--muted); margin-top:6px; }
+    .sort { display:flex; gap:10px; align-items:center; color:var(--muted); font-size:14px; }
+    .sort select { height:42px; border:1px solid var(--line); border-radius:13px; background:white; padding:0 10px; }
+    .main-grid { display:grid; grid-template-columns:1fr 320px; gap:20px; align-items:start; }
+    .designer-list { display:grid; gap:15px; }
+    .designer-card { padding:22px; }
+    .designer-top { display:flex; justify-content:space-between; gap:16px; }
+    .designer-profile { display:flex; gap:14px; align-items:flex-start; }
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display:grid;
+      place-items:center;
+      color:white;
+      font-weight:950;
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      flex:0 0 auto;
+    }
+    .designer-name { margin:0 0 6px; font-size:24px; line-height:1.12; font-weight:950; letter-spacing:-.03em; }
+    .role { color:#4b445d; font-weight:850; }
+    .rate { color:var(--green); font-size:22px; font-weight:950; margin-top:11px; }
+    .badge-row { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+    .badge { padding:7px 10px; border-radius:999px; background:#f5f3ff; color:#4b445d; font-size:13px; font-weight:850; }
+    .badge.hot { background:#fff7ed; color:#c2410c; }
+    .badge.skill { background:#eef2ff; color:var(--violet); }
+    .badge.remote { background:#ecfeff; color:#0e7490; }
+    .designer-desc { color:#5f5870; line-height:1.6; margin:14px 0; }
+    .designer-meta { display:flex; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px; margin-top:10px; }
+    .designer-meta b { color:var(--text); }
+    .designer-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .fav { width:44px; height:44px; border-radius:14px; border:1px solid var(--line); background:white; cursor:pointer; font-size:22px; color:#a8a0b9; }
+    .fav.active { color:var(--violet); background:#f1eaff; border-color:rgba(124,58,237,.25); }
+    .quick-request { display:none; margin-top:14px; padding:13px; border:1px solid #eadcff; border-radius:15px; background:#fbf9ff; grid-template-columns:1fr 1fr auto; gap:8px; }
+    .quick-request.open { display:grid; }
+    .quick-request input { height:42px; border:1px solid var(--line); border-radius:12px; padding:0 10px; outline:none; }
+
+    .aside { display:grid; gap:14px; }
+    .request-card, .aside-card { padding:18px; }
+    .request-card h3, .aside-card h3 { margin:0 0 8px; font-size:21px; }
+    .request-card p, .aside-card p { color:var(--muted); line-height:1.55; margin:0 0 14px; }
+    .lead-form { display:grid; gap:10px; }
+    .note { color:var(--muted); font-size:12px; line-height:1.45; margin:0; }
+    .proof { display:grid; gap:10px; margin-top:12px; }
+    .proof div { display:flex; gap:9px; align-items:flex-start; color:#4b445d; font-size:14px; }
+    .proof span { color:var(--green); font-weight:950; }
+
+    .modal-backdrop { display:none; position:fixed; inset:0; z-index:100; background:rgba(9,7,17,.66); align-items:center; justify-content:center; padding:16px; }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:min(100%, 540px); background:white; border-radius:26px; padding:23px; box-shadow:0 28px 85px rgba(0,0,0,.30); }
+    .modal-head { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; margin-bottom:14px; }
+    .modal h3 { margin:0; font-size:25px; }
+    .close { border:0; width:40px; height:40px; border-radius:14px; background:#f5f3ff; color:var(--violet); cursor:pointer; font-size:22px; }
+
+    .legal-page { display:none; min-height:70vh; padding:42px 0; }
+    .legal-page.active { display:block; }
+    .legal-card { background:white; border:1px solid var(--line); border-radius:22px; padding:30px; }
+    .legal-card h1 { margin-top:0; font-size:38px; letter-spacing:-.04em; }
+    .legal-card p, .legal-card li { color:#5f5870; line-height:1.7; }
+
+    .footer { background:var(--dark); color:white; padding:36px 0; }
+    .footer-inner { display:flex; justify-content:space-between; gap:24px; border-top:1px solid rgba(255,255,255,.1); padding-top:26px; }
+    .footer-title { font-size:22px; font-weight:950; }
+    .footer-sub { color:rgba(255,255,255,.55); margin-top:6px; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:18px; color:rgba(255,255,255,.65); font-size:14px; }
+    .footer-links a:hover { color:white; }
+
+    .sticky-apply { display:none; position:fixed; left:12px; right:12px; bottom:12px; z-index:60; min-height:56px; border:0; border-radius:17px; background:linear-gradient(135deg, var(--violet), var(--pink)); color:white; font-weight:950; box-shadow:0 18px 38px rgba(124,58,237,.30); }
+    .toast { position:fixed; left:50%; bottom:84px; z-index:120; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none; max-width:min(92vw, 460px); padding:13px 16px; border-radius:15px; background:#090711; color:white; font-weight:850; box-shadow:0 18px 45px rgba(0,0,0,.24); transition:.2s ease; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    @media (max-width:1100px) {
+      .hero-grid, .main-grid { grid-template-columns:1fr; }
+      .aside { display:none; }
+    }
+    @media (max-width:920px) {
+      .nav, .actions { display:none; }
+      .menu-btn { display:block; }
+      .search-row { grid-template-columns:1fr; }
+      .layout { grid-template-columns:1fr; }
+      .filters { position:static; display:none; }
+      .filters.open { display:block; }
+      .content-head { flex-direction:column; }
+      .sticky-apply { display:block; }
+    }
+    @media (max-width:640px) {
+      .container { width:min(100% - 20px, var(--max)); }
+      .hero { padding:42px 0 30px; }
+      .hero h1 { font-size:40px; }
+      .hero-text { font-size:16px; }
+      .brand { font-size:21px; }
+      .brand-mark { width:36px; height:36px; }
+      .designer-top { display:block; }
+      .designer-profile { gap:12px; }
+      .avatar { width:50px; height:50px; border-radius:16px; }
+      .designer-name { font-size:22px; }
+      .rate { font-size:19px; }
+      .designer-actions .btn { width:100%; }
+      .quick-request, .quick-request.open { grid-template-columns:1fr; }
+      .footer-inner { flex-direction:column; padding-bottom:64px; }
+      .footer-links { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-route="home">
+        <span class="brand-mark">D</span>
+        <span>DesignHire</span>
+      </a>
+      <nav class="nav">
+        <a href="#designers">Дизайнеры</a>
+        <a href="#request">Заявка</a>
+        <a href="#company">Почему мы</a>
+        <a href="#telegram">Telegram</a>
+      </nav>
+      <div class="actions">
+        <a class="btn btn-outline" href="https://t.me/yourDesignHR?text=%D0%98%D1%89%D1%83%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80%D0%B0" target="_blank" rel="noopener">Telegram</a>
+        <button class="btn btn-primary" data-open-modal>Оставить заявку</button>
+      </div>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#designers">Дизайнеры</a>
+      <a href="#request">Заявка</a>
+      <a href="#company">Почему мы</a>
+      <a href="https://t.me/yourDesignHR?text=%D0%98%D1%89%D1%83%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80%D0%B0" target="_blank" rel="noopener">Telegram</a>
+      <button data-open-modal>Оставить заявку</button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">✨ Designers for business & digital</div>
+          <h1>Найдите дизайнера под любую задачу</h1>
+          <p class="hero-text">UI/UX, графический дизайн, motion, 3D, брендинг, презентации и digital-дизайн. Подберём специалиста под проект, бюджет и формат работы.</p>
+          <div class="hero-tags">
+            <span class="hero-tag">🎨 UI/UX • Branding • Motion</span>
+            <span class="hero-tag">⚡ Заявка за 30 секунд</span>
+            <span class="hero-tag">💼 Project / Full-time</span>
+            <span class="hero-tag">💬 Связь в Telegram</span>
+          </div>
+          <div class="search-panel">
+            <div class="search-row">
+              <input id="searchInput" class="field" placeholder="Направление или навык: Figma, Motion, 3D" />
+              <select id="levelSelect" class="select">
+                <option value="">Любой уровень</option>
+                <option>Junior</option>
+                <option>Middle</option>
+                <option>Senior</option>
+                <option>Lead</option>
+              </select>
+              <select id="formatSelect" class="select">
+                <option value="">Любой формат</option>
+                <option>Remote</option>
+                <option>Office</option>
+                <option>Project</option>
+              </select>
+              <button class="btn btn-primary" id="searchBtn">Найти</button>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h3>Быстрая заявка</h3>
+          <p>Опишите задачу, бюджет и нужное направление — мы подберём подходящего дизайнера.</p>
+          <button class="btn btn-primary" data-open-modal>Оставить заявку</button>
+          <div class="hero-metrics">
+            <div class="metric"><span>Направлений</span><b>10+</b></div>
+            <div class="metric"><span>Ответ</span><b>до 1 дня</b></div>
+            <div class="metric"><span>Формат</span><b>Remote</b></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="category-strip">
+      <div class="container category-inner">
+        <button class="category-chip active" data-category="all">Все</button>
+        <button class="category-chip" data-category="UI/UX">UI/UX</button>
+        <button class="category-chip" data-category="Graphic">Graphic</button>
+        <button class="category-chip" data-category="Motion">Motion</button>
+        <button class="category-chip" data-category="3D">3D</button>
+        <button class="category-chip" data-category="Branding">Branding</button>
+        <button class="category-chip" data-category="Web">Web</button>
+        <button class="category-chip" data-category="Presentation">Presentation</button>
+        <button class="category-chip" data-category="AI Design">AI Design</button>
+        <button class="category-chip" data-category="Interior">Interior</button>
+      </div>
+    </section>
+
+    <section class="container layout" id="designers">
+      <aside class="filters" id="filters">
+        <div class="filter-title">Фильтры</div>
+        <button class="btn btn-soft" style="width:100%;margin-bottom:12px;" id="resetFilters">Сбросить</button>
+        <div class="filter-group">
+          <h4>Формат</h4>
+          <label class="check"><input type="checkbox" value="Remote" data-filter-type="format"> Remote</label>
+          <label class="check"><input type="checkbox" value="Office" data-filter-type="format"> Office</label>
+          <label class="check"><input type="checkbox" value="Project" data-filter-type="format"> Project</label>
+        </div>
+        <div class="filter-group">
+          <h4>Уровень</h4>
+          <label class="check"><input type="checkbox" value="Junior" data-filter-type="level"> Junior</label>
+          <label class="check"><input type="checkbox" value="Middle" data-filter-type="level"> Middle</label>
+          <label class="check"><input type="checkbox" value="Senior" data-filter-type="level"> Senior</label>
+          <label class="check"><input type="checkbox" value="Lead" data-filter-type="level"> Lead</label>
+        </div>
+        <div class="filter-group">
+          <h4>Тип работы</h4>
+          <label class="check"><input type="checkbox" value="Full-time" data-filter-type="employment"> Full-time</label>
+          <label class="check"><input type="checkbox" value="Part-time" data-filter-type="employment"> Part-time</label>
+          <label class="check"><input type="checkbox" value="Project" data-filter-type="employment"> Project</label>
+        </div>
+      </aside>
+
+      <div>
+        <div class="content-head">
+          <div>
+            <h2>Дизайнеры разных направлений</h2>
+            <div class="result-count" id="resultCount">Найдено дизайнеров: 0</div>
+          </div>
+          <div class="sort">
+            <button class="btn btn-soft" id="filterToggle">Фильтры</button>
+            <span>Сортировка</span>
+            <select id="sortSelect">
+              <option value="default">По умолчанию</option>
+              <option value="rate">По стоимости</option>
+              <option value="popular">По популярности</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="main-grid">
+          <div class="designer-list" id="designerList"></div>
+          <aside class="aside">
+            <div class="request-card" id="request">
+              <h3>Оставьте задачу</h3>
+              <p>Напишите, какой дизайнер нужен, и мы подберём вариант под бюджет.</p>
+              <form class="lead-form" id="sideForm">
+                <input class="field" name="name" placeholder="Имя" required />
+                <input class="field" name="telegram" placeholder="Telegram" required />
+                <select class="select" name="design_type" required>
+                  <option value="">Тип дизайнера</option>
+                  <option>UI/UX</option><option>Graphic</option><option>Motion</option><option>3D</option><option>Branding</option><option>Web</option><option>AI Design</option>
+                </select>
+                <input class="field" name="budget" placeholder="Бюджет" />
+                <button class="btn btn-primary" type="submit">Отправить заявку</button>
+                <p class="note">Заявка попадёт в Google Sheets вместе с source/UTM.</p>
+              </form>
+            </div>
+            <div class="aside-card" id="telegram">
+              <h3>Telegram</h3>
+              <p>Замените username на ваш реальный Telegram для связи.</p>
+              <a class="btn btn-primary" href="https://t.me/yourDesignHR?text=%D0%98%D1%89%D1%83%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80%D0%B0" target="_blank" rel="noopener">@yourDesignHR</a>
+            </div>
+            <div class="aside-card" id="company">
+              <h3>Почему удобно</h3>
+              <div class="proof">
+                <div><span>✓</span><p>Подбор под задачу, бюджет и формат</p></div>
+                <div><span>✓</span><p>Есть проектные и full-time специалисты</p></div>
+                <div><span>✓</span><p>Отслеживание источников заявок через UTM</p></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="legal-page" id="privacyPage">
+    <div class="container">
+      <div class="legal-card">
+        <a href="#home" data-route="home">← На главную</a>
+        <h1>Политика конфиденциальности</h1>
+        <p>Мы собираем имя, Telegram, тип дизайнера, бюджет, выбранного специалиста и технические данные заявки для связи и обработки запроса.</p>
+        <h2>Цель обработки</h2>
+        <p>Данные используются для подбора дизайнера, связи через Telegram, ведения заявок и анализа источников трафика.</p>
+        <h2>Права пользователя</h2>
+        <p>Пользователь может запросить удаление или изменение своих данных, написав по контактам проекта.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="legal-page" id="termsPage">
+    <div class="container">
+      <div class="legal-card">
+        <a href="#home" data-route="home">← На главную</a>
+        <h1>Пользовательское соглашение</h1>
+        <p>Сайт предназначен для просмотра дизайнеров и отправки заявки на подбор специалиста. Отправка заявки не гарантирует заключение договора или найм.</p>
+        <h2>Обязанности пользователя</h2>
+        <ul>
+          <li>указывать корректные контактные данные;</li>
+          <li>не отправлять спам-заявки;</li>
+          <li>использовать сайт только по назначению.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-title">DesignHire</div>
+        <div class="footer-sub">Дизайнеры для бизнеса и digital-проектов</div>
+      </div>
+      <div class="footer-links">
+        <a href="#privacy" data-route="privacy">Политика конфиденциальности</a>
+        <a href="#terms" data-route="terms">Пользовательское соглашение</a>
+        <a href="https://t.me/yourDesignHR?text=%D0%98%D1%89%D1%83%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80%D0%B0" target="_blank" rel="noopener">Telegram: @yourDesignHR</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="sticky-apply" data-open-modal>Оставить заявку</button>
+  <div class="toast" id="toast">Заявка отправлена. Мы свяжемся с вами в Telegram.</div>
+
+  <div class="modal-backdrop" id="applyModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3>Заявка на дизайнера</h3>
+          <p style="margin:6px 0 0;color:var(--muted);">Опишите задачу — мы свяжемся с вами в Telegram.</p>
+        </div>
+        <button class="close" id="closeModal">×</button>
+      </div>
+      <form class="lead-form" id="modalForm">
+        <input class="field" name="name" placeholder="Имя" required />
+        <input class="field" name="telegram" placeholder="Telegram" required />
+        <select class="select" name="design_type" required>
+          <option value="">Тип дизайнера</option>
+          <option>UI/UX</option><option>Graphic</option><option>Motion</option><option>3D</option><option>Branding</option><option>Web</option><option>Presentation</option><option>AI Design</option><option>Interior</option>
+        </select>
+        <input class="field" name="budget" placeholder="Бюджет" />
+        <textarea class="textarea" name="task" placeholder="Кратко опишите задачу"></textarea>
+        <input class="field" name="designer" placeholder="Интересующий дизайнер" />
+        <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        <p class="note">Нажимая кнопку, вы соглашаетесь с <a href="#privacy" data-route="privacy">политикой конфиденциальности</a> и <a href="#terms" data-route="terms">пользовательским соглашением</a>.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+    const TRACKING_KEYS = ['source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
+    function getTrackingData() {
+      const params = new URLSearchParams(window.location.search);
+      const saved = JSON.parse(localStorage.getItem('designhire_tracking') || '{}');
+      const current = {};
+
+      TRACKING_KEYS.forEach(key => {
+        const value = params.get(key);
+        if (value) current[key] = value;
+      });
+
+      const merged = {
+        ...saved,
+        ...current,
+        landing_url: window.location.href,
+        referrer: document.referrer || saved.referrer || '',
+        user_agent: navigator.userAgent,
+        created_at: new Date().toISOString()
+      };
+
+      localStorage.setItem('designhire_tracking', JSON.stringify(merged));
+      return merged;
+    }
+
+    const trackingData = getTrackingData();
+
+    async function sendLeadToGoogleSheets(payload) {
+      const data = {
+        ...payload,
+        ...getTrackingData(),
+        page_title: document.title,
+        page_path: window.location.pathname,
+        submitted_at: new Date().toISOString()
+      };
+
+      console.log('Заявка DesignHire:', data);
+
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+        console.warn('Google Sheets URL не указан. Заявка не отправлена в таблицу.');
+        return { ok: false, reason: 'NO_GOOGLE_SCRIPT_URL', data };
+      }
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data)
+        });
+        return { ok: true, data };
+      } catch (error) {
+        console.error('Ошибка отправки в Google Sheets:', error);
+        return { ok: false, reason: 'FETCH_ERROR', error, data };
+      }
+    }
+
+    const designers = [
+      { name: 'Анна Смирнова', initials: 'АС', category: 'UI/UX', skills: ['Figma', 'Design System', 'Mobile Apps'], level: 'Senior', format: 'Remote', employment: 'Project', rate: 180000, rateText: 'от 180 000 ₽/проект', role: 'Senior UI/UX Designer', hot: true, views: 148, requests: 18, desc: 'Проектирует SaaS, мобильные приложения и сложные интерфейсы. Сильна в UX-структуре, прототипах и дизайн-системах.' },
+      { name: 'Марк Волков', initials: 'МВ', category: 'Motion', skills: ['After Effects', 'Reels', 'Promo'], level: 'Middle', format: 'Remote', employment: 'Project', rate: 90000, rateText: 'от 90 000 ₽/проект', role: 'Motion Designer', hot: true, views: 121, requests: 15, desc: 'Делает анимации для рекламы, соцсетей, промо-роликов и digital-кампаний.' },
+      { name: 'Елена Котова', initials: 'ЕК', category: 'Graphic', skills: ['Social Media', 'Banners', 'Print'], level: 'Middle', format: 'Remote', employment: 'Part-time', rate: 70000, rateText: 'от 70 000 ₽/мес', role: 'Graphic Designer', hot: false, views: 88, requests: 10, desc: 'Графика для маркетинга: баннеры, соцсети, презентации, печатные материалы.' },
+      { name: 'Даниил Орлов', initials: 'ДО', category: '3D', skills: ['Blender', 'Cinema4D', 'Visualization'], level: 'Senior', format: 'Project', employment: 'Project', rate: 150000, rateText: 'от 150 000 ₽/проект', role: '3D Designer', hot: true, views: 136, requests: 11, desc: '3D-визуализация продуктов, сцен, объектов и рекламных материалов.' },
+      { name: 'София Ли', initials: 'СЛ', category: 'Branding', skills: ['Logo', 'Identity', 'Brandbook'], level: 'Lead', format: 'Remote', employment: 'Project', rate: 240000, rateText: 'от 240 000 ₽/бренд', role: 'Brand Designer', hot: false, views: 102, requests: 8, desc: 'Разрабатывает айдентику, логотипы, брендбуки и визуальные системы.' },
+      { name: 'Игорь Нестеров', initials: 'ИН', category: 'Web', skills: ['Landing', 'Tilda', 'Webflow'], level: 'Middle', format: 'Remote', employment: 'Project', rate: 110000, rateText: 'от 110 000 ₽/сайт', role: 'Web Designer', hot: true, views: 118, requests: 14, desc: 'Дизайн лендингов, корпоративных сайтов, промо-страниц и web-интерфейсов.' },
+      { name: 'Алиса Мороз', initials: 'АМ', category: 'AI Design', skills: ['Midjourney', 'AI Graphics', 'Prompts'], level: 'Middle', format: 'Remote', employment: 'Project', rate: 80000, rateText: 'от 80 000 ₽/проект', role: 'AI Designer', hot: false, views: 94, requests: 13, desc: 'AI-графика, концепты, генеративный визуал, креативы и prompt-дизайн.' },
+      { name: 'Никита Громов', initials: 'НГ', category: 'Presentation', skills: ['Pitch Deck', 'Sales Deck', 'Keynote'], level: 'Senior', format: 'Remote', employment: 'Project', rate: 120000, rateText: 'от 120 000 ₽/deck', role: 'Presentation Designer', hot: false, views: 79, requests: 9, desc: 'Презентации для продаж, инвесторов, продуктов и публичных выступлений.' },
+      { name: 'Вера Тихонова', initials: 'ВТ', category: 'Interior', skills: ['Interior', '3D Plan', 'Moodboard'], level: 'Senior', format: 'Office', employment: 'Project', rate: 200000, rateText: 'от 200 000 ₽/проект', role: 'Interior Designer', hot: false, views: 61, requests: 6, desc: 'Интерьерные концепции, визуализации, планировки и подбор материалов.' }
+    ];
+
+    let activeCategory = 'all';
+    const designerList = document.getElementById('designerList');
+    const resultCount = document.getElementById('resultCount');
+    const searchInput = document.getElementById('searchInput');
+    const levelSelect = document.getElementById('levelSelect');
+    const formatSelect = document.getElementById('formatSelect');
+    const sortSelect = document.getElementById('sortSelect');
+
+    function getChecked(type) {
+      return Array.from(document.querySelectorAll(`[data-filter-type="${type}"]:checked`)).map(i => i.value);
+    }
+
+    function telegramLink(designer = '') {
+      const source = trackingData.source || trackingData.utm_source || 'unknown';
+      const text = designer ? `Ищу дизайнера: ${designer}. Source: ${source}` : `Ищу дизайнера. Source: ${source}`;
+      return `https://t.me/yourDesignHR?text=${encodeURIComponent(text)}`;
+    }
+
+    function showToast(message = 'Заявка отправлена. Мы свяжемся с вами в Telegram.') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function renderDesigners() {
+      const q = searchInput.value.trim().toLowerCase();
+      const selectLevel = levelSelect.value;
+      const selectFormat = formatSelect.value;
+      const levels = getChecked('level');
+      const formats = getChecked('format');
+      const employments = getChecked('employment');
+
+      let list = designers.filter(designer => {
+        const haystack = [designer.name, designer.role, designer.category, designer.desc, ...designer.skills].join(' ').toLowerCase();
+        const matchQ = !q || haystack.includes(q);
+        const matchCategory = activeCategory === 'all' || designer.category === activeCategory || designer.skills.includes(activeCategory);
+        const matchSelectLevel = !selectLevel || designer.level === selectLevel;
+        const matchSelectFormat = !selectFormat || designer.format === selectFormat;
+        const matchLevel = levels.length === 0 || levels.includes(designer.level);
+        const matchFormat = formats.length === 0 || formats.includes(designer.format);
+        const matchEmployment = employments.length === 0 || employments.includes(designer.employment);
+        return matchQ && matchCategory && matchSelectLevel && matchSelectFormat && matchLevel && matchFormat && matchEmployment;
+      });
+
+      if (sortSelect.value === 'rate') list.sort((a, b) => b.rate - a.rate);
+      if (sortSelect.value === 'popular') list.sort((a, b) => b.views - a.views);
+
+      resultCount.textContent = `Найдено дизайнеров: ${list.length}`;
+      designerList.innerHTML = list.map((designer, index) => `
+        <article class="designer-card">
+          <div class="designer-top">
+            <div class="designer-profile">
+              <div class="avatar">${designer.initials}</div>
+              <div>
+                <h3 class="designer-name">${designer.name}</h3>
+                <div class="role">${designer.role} · ${designer.format} · ${designer.level}</div>
+                <div class="rate">${designer.rateText}</div>
+              </div>
+            </div>
+            <button class="fav" data-fav aria-label="Добавить в избранное">♡</button>
+          </div>
+          <div class="badge-row">
+            ${designer.hot ? '<span class="badge hot">🔥 Доступен сейчас</span>' : ''}
+            <span class="badge remote">${designer.format}</span>
+            <span class="badge">${designer.level}</span>
+            <span class="badge">${designer.employment}</span>
+            ${designer.skills.map(s => `<span class="badge skill">${s}</span>`).join('')}
+          </div>
+          <div class="designer-meta">
+            <span>👀 Просмотры: <b>${designer.views}</b></span>
+            <span>⚡ Заявки: <b>${designer.requests}</b></span>
+            <span>🎯 ${designer.category}</span>
+          </div>
+          <p class="designer-desc">${designer.desc}</p>
+          <div class="designer-actions">
+            <button class="btn btn-primary" data-open-modal data-designer="${designer.name}" data-design-type="${designer.category}">Оставить заявку</button>
+            <button class="btn btn-soft" data-quick-toggle="${index}">Быстрый запрос</button>
+            <a class="btn btn-outline" href="${telegramLink(designer.name)}" target="_blank" rel="noopener">Telegram</a>
+          </div>
+          <form class="quick-request" data-quick-form="${index}" data-designer="${designer.name}" data-design-type="${designer.category}">
+            <input name="name" placeholder="Имя" required />
+            <input name="telegram" placeholder="Telegram" required />
+            <button class="btn btn-primary" type="submit">Отправить</button>
+          </form>
+        </article>
+      `).join('') || `<div class="designer-card"><h3>Ничего не найдено</h3><p class="designer-desc">Попробуйте изменить фильтры или оставьте заявку — мы подберём дизайнера вручную.</p><button class="btn btn-primary" data-open-modal>Оставить заявку</button></div>`;
+
+      bindDynamicButtons();
+    }
+
+    function bindDynamicButtons() {
+      document.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.onclick = () => {
+          const modal = document.getElementById('applyModal');
+          const designer = btn.dataset.designer || '';
+          const designType = btn.dataset.designType || '';
+          modal.classList.add('open');
+          const designerInput = modal.querySelector('[name="designer"]');
+          const typeSelect = modal.querySelector('[name="design_type"]');
+          if (designerInput) designerInput.value = designer;
+          if (typeSelect && designType) typeSelect.value = designType;
+        };
+      });
+      document.querySelectorAll('[data-fav]').forEach(btn => {
+        btn.onclick = () => {
+          btn.classList.toggle('active');
+          btn.textContent = btn.classList.contains('active') ? '★' : '♡';
+        };
+      });
+      document.querySelectorAll('[data-quick-toggle]').forEach(btn => {
+        btn.onclick = () => {
+          const form = document.querySelector(`[data-quick-form="${btn.dataset.quickToggle}"]`);
+          if (form) form.classList.toggle('open');
+        };
+      });
+      document.querySelectorAll('[data-quick-form]').forEach(form => {
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(form).entries());
+          data.designer = form.dataset.designer;
+          data.design_type = form.dataset.designType;
+          data.form_type = 'quick_designer_request';
+          await sendLeadToGoogleSheets(data);
+          form.reset();
+          form.classList.remove('open');
+          showToast(`Заявка на «${data.designer}» отправлена`);
+        };
+      });
+    }
+
+    document.querySelectorAll('.category-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.category;
+        renderDesigners();
+      });
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', renderDesigners);
+    searchInput.addEventListener('input', renderDesigners);
+    levelSelect.addEventListener('change', renderDesigners);
+    formatSelect.addEventListener('change', renderDesigners);
+    sortSelect.addEventListener('change', renderDesigners);
+    document.querySelectorAll('[data-filter-type]').forEach(input => input.addEventListener('change', renderDesigners));
+    document.getElementById('resetFilters').addEventListener('click', () => {
+      searchInput.value = '';
+      levelSelect.value = '';
+      formatSelect.value = '';
+      sortSelect.value = 'default';
+      document.querySelectorAll('[data-filter-type]').forEach(i => i.checked = false);
+      activeCategory = 'all';
+      document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+      document.querySelector('[data-category="all"]').classList.add('active');
+      renderDesigners();
+    });
+    document.getElementById('filterToggle').addEventListener('click', () => document.getElementById('filters').classList.toggle('open'));
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      menuBtn.textContent = mobileMenu.classList.contains('open') ? '×' : '☰';
+    });
+    mobileMenu.querySelectorAll('a, button').forEach(el => el.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuBtn.textContent = '☰';
+    }));
+
+    const modal = document.getElementById('applyModal');
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    async function submitLead(form, formType) {
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.form_type = formType;
+      await sendLeadToGoogleSheets(data);
+      form.innerHTML = '<div style="padding:18px;border-radius:16px;background:#ecfdf5;color:#047857;font-weight:900;">✅ Заявка отправлена. Мы свяжемся с вами в Telegram.</div>';
+      showToast();
+    }
+
+    document.getElementById('modalForm').addEventListener('submit', e => {
+      e.preventDefault();
+      submitLead(e.target, 'modal_designer_request');
+    });
+
+    document.getElementById('sideForm').addEventListener('submit', e => {
+      e.preventDefault();
+      submitLead(e.target, 'sidebar_designer_request');
+    });
+
+    const mainContent = document.getElementById('mainContent');
+    const privacyPage = document.getElementById('privacyPage');
+    const termsPage = document.getElementById('termsPage');
+    function route() {
+      const hash = window.location.hash;
+      const legal = hash === '#privacy' || hash === '#terms';
+      mainContent.style.display = legal ? 'none' : 'block';
+      privacyPage.classList.toggle('active', hash === '#privacy');
+      termsPage.classList.toggle('active', hash === '#terms');
+      document.querySelector('.sticky-apply').style.display = legal ? 'none' : '';
+      if (legal) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.addEventListener('hashchange', route);
+    document.querySelectorAll('[data-route]').forEach(link => link.addEventListener('click', () => setTimeout(route, 0)));
+
+    renderDesigners();
+    route();
+  </script>
+</body>
+</html>
